@@ -1,0 +1,52 @@
+---
+- name: Shfmt | Prerequisites
+  ansible.builtin.import_tasks: prerequisites.yml
+
+- name: Shfmt | Create Install Directory
+  ansible.builtin.file:
+      path: "{{ shfmt_rv_executable_bin_path | ansible.builtin.dirname }}"
+      state: directory
+      mode: "0700"
+
+- name: Shfmt | Get Release
+  ansible.builtin.set_fact:
+      __shfmt_version_details: "{{ lookup('arpanrec.nebula.version_db', 'shfmt',
+          shfmt_rv_version=shfmt_rv_version) | ansible.builtin.from_json }}"
+
+- name: Shfmt | Get Downloaded File Stat
+  ansible.builtin.stat:
+      path: "{{ __shfmt_rv_executable_download_path }}"
+  register: __shfmt_rv_tmp_downloaded_file_stat
+
+- name: Shfmt | New Download
+  when: not __shfmt_rv_tmp_downloaded_file_stat.stat.exists
+  block:
+      - name: Shfmt | New Download | Create Download Directory
+        ansible.builtin.file:
+            path: "{{ shfmt_rv_tmp_download_dir }}"
+            state: directory
+            mode: "0700"
+
+      - name: Shfmt | New Download | Download Binary
+        ansible.builtin.get_url:
+            url: "{{ __shfmt_version_details.download_link }}"
+            checksum: "{{ __shfmt_version_details.checksum | ansible.builtin.default(default_value=omit) }}"
+            dest: "{{ __shfmt_rv_executable_download_path }}"
+            mode: "0700"
+
+  rescue:
+      - name: Shfmt | New Download | Fail | Cleanup
+        ansible.builtin.file:
+            path: "{{ __shfmt_rv_executable_download_path }}"
+            state: absent
+
+      - name: Shfmt | New Download | Fail | Fail
+        ansible.builtin.fail:
+            msg: Something went wrong, check the errors above
+
+- name: Shfmt | Copy Bin To Dest
+  ansible.builtin.copy:
+      src: "{{ __shfmt_rv_executable_download_path }}"
+      dest: "{{ shfmt_rv_executable_bin_path }}"
+      mode: "0755"
+      remote_src: true

@@ -1,0 +1,32 @@
+---
+- name: Turso | Molecule | Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+      - name: Turso | Molecule | Verify | Import Roles For Variables
+        ansible.builtin.import_role:
+            name: arpanrec.nebula.turso
+            tasks_from: prerequisites
+
+      - name: Turso | Molecule | Get Release
+        ansible.builtin.set_fact:
+            __turso_version_details: "{{ lookup('arpanrec.nebula.version_db', 'turso',
+                turso_rv_version=turso_rv_version) | ansible.builtin.from_json }}"
+
+      - name: Turso | Molecule | Verify | Get Turso Version From Shell
+        ansible.builtin.command:
+            argv:
+                - turso
+                - --version
+        environment:
+            PATH: "{{ turso_rv_executable_bin_path | ansible.builtin.dirname }}:{{ ansible_facts.env.PATH }}"
+        register: __turso_rv_version_shell_result
+        changed_when: false
+
+      - name: Turso | Molecule | Verify | Fail If Turso Version Is Not Present
+        ansible.builtin.assert:
+            that: "'v' ~ __turso_version_details.version == __turso_rv_version_shell_result.stdout_lines[0] \
+                | ansible.builtin.split | ansible.builtin.last"
+            success_msg: Turso Version {{ __turso_version_details.version }} is installed
+            fail_msg: Turso Version {{ __turso_version_details.version }} is not installed,
+                Shell result {{ __turso_rv_version_shell_result.stdout }}

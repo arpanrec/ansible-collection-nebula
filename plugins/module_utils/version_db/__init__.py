@@ -115,6 +115,16 @@ def get_version(app_name: str, *args, **kwargs) -> VersionDetails:  # type: igno
 
             app_details = Pnpm(*args, **kwargs)  # type: ignore
 
+        case SupportedApps.SHFMT.value:
+            from .shfmt import Shfmt  # pylint: disable=import-outside-toplevel
+
+            app_details = Shfmt(*args, **kwargs)  # type: ignore
+
+        case SupportedApps.TURSO.value:
+            from .turso import Turso  # pylint: disable=import-outside-toplevel
+
+            app_details = Turso(*args, **kwargs)  # type: ignore
+
         case _:
             raise ValueError(f"Unsupported app: {app_name}")
 

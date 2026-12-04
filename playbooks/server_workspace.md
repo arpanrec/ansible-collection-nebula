@@ -30,3 +30,5 @@ Extra variables will be applied to the original role.
 - [Bun](../roles/bun/README.md) -> bun
 - [Betterleaks](../roles/betterleaks/README.md) -> betterleaks
 - [Pnpm](../roles/pnpm/README.md) -> pnpm
+- [Shfmt](../roles/shfmt/README.md) -> shfmt
+- [Turso](../roles/turso/README.md) -> turso

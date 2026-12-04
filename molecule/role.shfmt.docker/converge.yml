@@ -1,0 +1,10 @@
+---
+- name: Shfmt | Molecule | Converge
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  become: false
+  tasks:
+      - name: Shfmt | Molecule | Converge | Include Shfmt Role
+        ansible.builtin.import_role:
+            name: arpanrec.nebula.shfmt

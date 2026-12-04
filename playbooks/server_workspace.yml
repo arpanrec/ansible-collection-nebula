@@ -141,3 +141,23 @@
             apply:
                 tags:
                     - pnpm
+
+      - name: Server Workspace | Include Role | User Apps | Shfmt
+        ansible.builtin.include_role:
+            name: arpanrec.nebula.shfmt
+        tags:
+            - shfmt
+        args:
+            apply:
+                tags:
+                    - shfmt
+
+      - name: Server Workspace | Include Role | User Apps | Turso
+        ansible.builtin.include_role:
+            name: arpanrec.nebula.turso
+        tags:
+            - turso
+        args:
+            apply:
+                tags:
+                    - turso

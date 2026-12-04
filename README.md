@@ -25,6 +25,8 @@ This collection provides a set of roles to deploy and manage various services.
 - [Bun (bun)](/roles/bun/README.md)
 - [Betterleaks (betterleaks)](/roles/betterleaks/README.md)
 - [Pnpm (pnpm)](/roles/pnpm/README.md)
+- [Shfmt (shfmt)](/roles/shfmt/README.md)
+- [Turso (turso)](/roles/turso/README.md)
 
 ## Playbooks
 

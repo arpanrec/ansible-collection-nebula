@@ -25,6 +25,8 @@ Classes Details:
             - BUN: Represents the 'bun' application.
             - BETTERLEAKS: Represents the 'betterleaks' application.
             - PNPM: Represents the 'pnpm' application.
+            - SHFMT: Represents the 'shfmt' application.
+            - TURSO: Represents the 'turso' application.
 
     VersionDetails:
         A dictionary to store version details of an application.
@@ -84,6 +86,8 @@ class SupportedApps(enum.Enum):
     BUN = "bun"
     BETTERLEAKS = "betterleaks"
     PNPM = "pnpm"
+    SHFMT = "shfmt"
+    TURSO = "turso"
 
 
 class VersionDetails(dict[str, Any]):

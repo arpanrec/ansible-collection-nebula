@@ -1,0 +1,32 @@
+---
+- name: Shfmt | Molecule | Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+      - name: Shfmt | Molecule | Verify | Import Roles For Variables
+        ansible.builtin.import_role:
+            name: arpanrec.nebula.shfmt
+            tasks_from: prerequisites
+
+      - name: Shfmt | Molecule | Get Release
+        ansible.builtin.set_fact:
+            __shfmt_version_details: "{{ lookup('arpanrec.nebula.version_db', 'shfmt',
+                shfmt_rv_version=shfmt_rv_version) | ansible.builtin.from_json }}"
+
+      - name: Shfmt | Molecule | Verify | Get Shfmt Version From Shell
+        ansible.builtin.command:
+            argv:
+                - shfmt
+                - --version
+        environment:
+            PATH: "{{ shfmt_rv_executable_bin_path | ansible.builtin.dirname }}:{{ ansible_facts.env.PATH }}"
+        register: __shfmt_rv_version_shell_result
+        changed_when: false
+
+      - name: Shfmt | Molecule | Verify | Fail If Shfmt Version Is Not Present
+        ansible.builtin.assert:
+            that: "'v' ~ __shfmt_version_details.version == __shfmt_rv_version_shell_result.stdout_lines[0] \
+                | ansible.builtin.split | ansible.builtin.last"
+            success_msg: Shfmt Version {{ __shfmt_version_details.version }} is installed
+            fail_msg: Shfmt Version {{ __shfmt_version_details.version }} is not installed,
+                Shell result {{ __shfmt_rv_version_shell_result.stdout }}

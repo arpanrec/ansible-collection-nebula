@@ -1,0 +1,3 @@
+---
+__turso_rv_tarball_download_path: "{{ turso_rv_tmp_download_dir }}\
+    /turso-{{ __turso_version_details.version }}.tar.gz"

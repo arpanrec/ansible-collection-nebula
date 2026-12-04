@@ -1,0 +1,4 @@
+---
+turso_rv_executable_bin_path: "{{ ansible_facts.user_dir }}/.local/bin/turso"
+turso_rv_tmp_download_dir: "{{ ansible_facts.user_dir }}/.cache/turso"
+turso_rv_version: "fetch_latest_version"

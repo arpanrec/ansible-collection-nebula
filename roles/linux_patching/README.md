@@ -1,10 +1,10 @@
 # Ansible Role Linux Patching (arpanrec.nebula.linux_patching)
 
-This role provides comprehensive system configuration and package management for Debian-based systems. It installs essential packages, development tools, and configures system settings for optimal server and development environments.
+This role provides comprehensive system configuration and package management for Debian systems. It installs essential packages, development tools, and configures system settings for optimal server and development environments.
 
 **Features:**
 
-- System package installation and updates for Debian-based distributions
+- System package installation and updates for Debian
 - Essential development tools and utilities installation
 - System configuration (timezone, locale, hostname, domain)
 - Security hardening with firewall (ufw) and access controls
@@ -12,7 +12,7 @@ This role provides comprehensive system configuration and package management for
 - SSH configuration and networking setup
 - Configurable package lists for different use cases (base system vs. development)
 
-Install all the latest packages on Debian-based systems.
+Install all the latest packages on Debian systems. The role fails on any other distribution.
 Also Install basic utility tools for server.
 Set timezone, locale, and loopback ip in server
 
@@ -42,5 +42,5 @@ Set timezone, locale, and loopback ip in server
 ## Testing
 
 ```bash
-molecule test -s role.linux_patching.default
+molecule test -s role.linux_patching.docker
 ```

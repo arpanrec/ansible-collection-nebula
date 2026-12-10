@@ -11,7 +11,7 @@ adding, renaming or extending a tool role. Its essentials are repeated below.
 
 ## Commands
 
-Set up once: `uv sync --extra dev`, and `git config core.hooksPath .git-hooks` (betterleaks pre-commit scan).
+Set up once: `uv sync` (it installs the `dev` dependency group), and `git config core.hooksPath .git-hooks` (betterleaks pre-commit scan).
 
 Run from the repository root; CI runs the same commands:
 
@@ -52,9 +52,9 @@ symlink `plugins/` into `.venv/lib/python3.*/site-packages/ansible_collections/a
   in `__init__.py`, and shared GitHub (`grs.py`) / Gitea (`gtrs.py`) release-tag search. A new tool touches all of
   these plus the lookup's `DOCUMENTATION` list of supported terms.
 - **Roles** (`roles/<name>/`): `defaults/` (user settings), `vars/` (internals), `tasks/main.yml` (usually including
-  `prerequisites.yml`), `meta/`, `README.md`. User-space roles refuse to run as root, check for `tar`/`unzip`, cache
+  `prerequisites.yml`), `meta/`, `README.md`. User-space roles refuse to run as root, check for `tar`/`unzip` when they unpack an archive, cache
   downloads in `~/.cache/<name>`, and install to `~/.local/bin` or `~/.local/share/<name>`.
-- **Tests**: one Docker molecule scenario per role at `molecule/role.<name>.docker/` (`molecule.yml`, `Dockerfile.j2`,
+- **Tests**: one Docker molecule scenario per tested role at `molecule/role.<name>.docker/` (`molecule.yml`, `Dockerfile.j2`,
   `converge.yml`, `verify.yml`), and one `.github/workflows/molecule_test_role_<name>.yml` per tested role. The
   sequence is `syntax`, `destroy`, `dependency`, `create`, `converge`, `verify`, `idempotence`, `destroy`: a second
   converge must report no changes, so always-run tasks need `changed_when: false` or must be idempotent.
@@ -132,6 +132,6 @@ A tool role installs one CLI into the current user's home from a GitHub release.
 
 Never hand-edit versions. On a clean `main`, `scripts/release.sh <version>` updates `galaxy.yml`, `pyproject.toml`,
 `uv.lock`, the `NEBULA_VERSION` example in `README.md`, regenerates `requirements*.txt`, commits
-`chore(release): <version>` and tags it. Pushing the tag runs `.github/workflows/release.yml`: it fails unless the tag
-is on `main` and matches `galaxy.yml`, creates a GitHub release with generated notes, publishes to Ansible Galaxy with
+`chore(release): <version>` and tags it. Pushing the tag runs `.github/workflows/release.yml`: it creates a GitHub release
+with generated notes, then fails unless the tag is on `main` and matches `galaxy.yml`, publishes to Ansible Galaxy with
 the `GALAXY_API_KEY` secret, and attaches the collection archive to the release.

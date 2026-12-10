@@ -42,11 +42,11 @@ EXAMPLES = """
 ---
 - name: Resolve the latest Terraform version details
   ansible.builtin.debug:
-      msg: "{{ lookup('arpanrec.nebula.version_db', 'terraform') | from_json }}"
+      msg: "{{ lookup('arpanrec.nebula.version_db', 'terraform') | ansible.builtin.from_json }}"
 
 - name: Resolve a pinned Vault version
   ansible.builtin.debug:
-      msg: "{{ lookup('arpanrec.nebula.version_db', 'vault', vault_rv_version='1.16.2') | from_json }}"
+      msg: "{{ lookup('arpanrec.nebula.version_db', 'vault', vault_rv_version='1.16.2') | ansible.builtin.from_json }}"
 """
 
 RETURN = """

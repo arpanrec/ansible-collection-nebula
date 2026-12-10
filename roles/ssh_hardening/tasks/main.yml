@@ -19,7 +19,7 @@
   register: __ssh_hardening_rv_tmp_one_pid_shell_result
   changed_when: false
 
-- name: SSHD Hardening | Prerequisite | Assume System Is Not In Systemd
+- name: SSHD Hardening | Prerequisite | Check Whether PID 1 Is Systemd
   ansible.builtin.set_fact:
       __ssh_hardening_rv_init_system_systemd: "{{ __ssh_hardening_rv_tmp_one_pid_shell_result.stdout_lines[1] \
           | ansible.builtin.split(sep=' ') | ansible.builtin.last == 'systemd' }}"

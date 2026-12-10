@@ -2,10 +2,10 @@
 
 ## Development Setup
 
-Install dependencies, including the dev extras:
+Install dependencies, including the `dev` dependency group, which `uv sync` installs by default:
 
 ```bash
-uv sync --extra dev
+uv sync
 ```
 
 ## LSP Support for module_utils
@@ -52,5 +52,5 @@ git push origin main 1.26.0
 
 The script writes the version into `galaxy.yml`, `pyproject.toml`, `uv.lock` and the install example in `README.md`,
 regenerates `requirements.txt` and `requirements-dev.txt`, then commits `chore(release): <version>` and tags it. Pushing
-the tag runs the release workflow. It creates the GitHub release, checks that the tag matches the `galaxy.yml` version,
-publishes the collection to Ansible Galaxy and attaches the archive to the release.
+the tag runs the release workflow. It creates the GitHub release, checks that the tag is on `main` and matches the `galaxy.yml`
+version, publishes the collection to Ansible Galaxy and attaches the archive to the release.

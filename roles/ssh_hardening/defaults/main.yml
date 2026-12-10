@@ -1,6 +1,5 @@
 ---
 ssh_hardening_rv_ssh_port: 22
-# Install the packages in all the distributions
 
 # To disable tunneled clear text passwords
 # Type: `boolean`
@@ -34,8 +33,8 @@ ssh_hardening_rv_ssh_security_client_alive_interval: 60
 # Type: `int`
 ssh_hardening_rv_ssh_security_client_alive_count_max: 3
 
-# Restart sshd handlers
-
+# Specifies whether challenge-response authentication is allowed
+# Type: `boolean`
 ssh_hardening_rv_ssh_security_challenge_response_authentication: false
 
 # defaults file for fail2ban

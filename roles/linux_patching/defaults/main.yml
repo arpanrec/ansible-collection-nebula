@@ -1,5 +1,5 @@
 ---
-# defaults file for host_essentials
+# defaults file for linux_patching
 
 linux_patching_rv_install_devel_packages: true
 

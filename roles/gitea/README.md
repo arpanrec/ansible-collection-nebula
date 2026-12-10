@@ -91,13 +91,13 @@ For backup just backup the `gitea_working_directory` if nothing else is configur
 Just write the admin token to file.
 
 ```yaml
-- name: Gitea | Admin token temp file.
+- name: Gitea | Admin Token | Create Temporary File
   ansible.builtin.tempfile:
       state: file
       suffix: .txt
   register: __gitea_admin_token_file
 
-- name: Gitea | Write admin token.
+- name: Gitea | Admin Token | Write Token
   ansible.builtin.import_role:
       name: arpanrec.nebula.gitea
       tasks_from: admin-token.yml

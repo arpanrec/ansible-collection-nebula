@@ -1,29 +1,32 @@
 #!/usr/bin/python3
 """
-This module provides the `Java` class, which handles Java version details and fetches
+This module provides the `Java` class, which handles Java version details and resolves
 related software versions such as Maven, Gradle, Groovy, Kotlin compiler, and GraalVM.
 
+Versions come from the fixed lists in `__java_download_map`. `fetch_latest_version` selects the first
+entry of a list, and any other requested version must be in that list.
+
 Classes:
-    Java: A class to handle Java version details and fetch related software versions.
+    Java: A class to handle Java version details and resolve related software versions.
 
 Attributes:
     __jdk_architecture_map (Dict[str, str]): A mapping of JDK architectures.
     __graalvm_architecture_map (Dict[str, str]): A mapping of GraalVM architectures.
-    __java_download_map (Dict[str, Any]): A mapping of Java-related software versions and their details.
+    __java_download_map (Dict[str, Any]): The supported versions of each Java-related tool.
 
 Methods:
     fetch_details(self) -> None:
-        Fetches the Java version details and related software versions.
+        Resolves the JDK version details and related software versions.
     _fetch_maven_version(self) -> Dict[str, str]:
-        Fetches the latest Maven version details.
+        Resolves the Maven version details.
     _fetch_gradle_version(self) -> Dict[str, str]:
-        Fetches the latest Gradle version details.
+        Resolves the Gradle version details.
     _fetch_groovy_version(self) -> Dict[str, str]:
-        Fetches the latest Groovy version details.
+        Resolves the Groovy version details.
     _fetch_kotlinc_version(self) -> Dict[str, str]:
-        Fetches the latest Kotlin compiler version details.
+        Resolves the Kotlin compiler version details.
     _fetch_graalvm_version(self) -> Dict[str, str]:
-        Fetches the latest GraalVM version details.
+        Resolves the GraalVM download for the major version of the selected JDK.
 
 """
 
@@ -105,7 +108,7 @@ class Java(AppDetails):
 
     def fetch_details(self) -> None:
         """
-        Fetch the Java version details.
+        Resolve the JDK version details: the requested version, or the first supported version.
         """
 
         display.vvv("AppDetails Java: Fetching Java version details.")
@@ -139,7 +142,7 @@ class Java(AppDetails):
 
     def _fetch_maven_version(self) -> dict[str, str]:
         """
-        Fetch the latest Maven version.
+        Resolve the Maven version: the requested one, or the first supported version.
         """
         display.vvv("AppDetails Java: Fetching Maven version details.")
         _github_release_tag = self._kwargs.get("java_rv_jdk_mvn_version", None)
@@ -172,7 +175,7 @@ class Java(AppDetails):
 
     def _fetch_gradle_version(self) -> dict[str, str]:
         """
-        Fetch the latest Gradle version.
+        Resolve the Gradle version: the requested one, or the first supported version.
         """
         display.vvv("AppDetails Java: Fetching Gradle version details.")
         _github_release_tag = self._kwargs.get("java_rv_jdk_gradle_version", None)
@@ -196,7 +199,7 @@ class Java(AppDetails):
 
     def _fetch_groovy_version(self) -> dict[str, str]:
         """
-        Fetch the latest Groovy version.
+        Resolve the Groovy version: the requested one, or the first supported version.
         """
         display.vvv("AppDetails Java: Fetching Groovy version details.")
         _github_release_tag = self._kwargs.get("java_rv_jdk_groovy_version", None)
@@ -221,7 +224,7 @@ class Java(AppDetails):
 
     def _fetch_kotlinc_version(self) -> dict[str, str]:
         """
-        Fetch the latest Kotlin compiler version.
+        Resolve the Kotlin compiler version: the requested one, or the first supported version.
         """
         display.vvv("AppDetails Java: Fetching Kotlin compiler version details.")
         _github_release_tag = self._kwargs.get("java_rv_jdk_kotlinc_version", None)
@@ -246,7 +249,7 @@ class Java(AppDetails):
 
     def _fetch_graalvm_version(self) -> dict[str, str]:
         """
-        Fetch the latest GraalVM version.
+        Resolve the latest GraalVM download for the major version of the selected JDK.
         """
         display.vvv("AppDetails Java: Fetching GraalVM version details.")
         _java_major_version = str(parse_version(self._version).major)

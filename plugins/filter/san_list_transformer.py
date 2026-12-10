@@ -30,13 +30,13 @@ options:
 EXAMPLES = """
 - name: Build a subject_alt_name list from mixed hostnames, IPs, and an email
   ansible.builtin.debug:
-      msg: "{{ ['nextcloud', '10.8.33.201', 'admin@example.com'] | san_list_transformer }}"
+      msg: "{{ ['nextcloud', '10.8.33.201', 'admin@example.com'] | arpanrec.nebula.san_list_transformer }}"
 
 # {"...": ["DNS:nextcloud", "IP:10.8.33.201", "email:admin@example.com"]}
 
 - name: A loopback IP is still classified as an IP entry
   ansible.builtin.debug:
-      msg: "{{ ['nextcloud', '127.0.0.1'] | san_list_transformer }}"
+      msg: "{{ ['nextcloud', '127.0.0.1'] | arpanrec.nebula.san_list_transformer }}"
 
 # {"...": ["DNS:nextcloud", "IP:127.0.0.1"]}
 """

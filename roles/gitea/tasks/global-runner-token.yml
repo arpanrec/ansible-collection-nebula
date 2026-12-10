@@ -1,7 +1,8 @@
 ---
 - name: Gitea | Global Runner Token | Fail | Missing Registration Token File Path
   ansible.builtin.fail:
-      msg: "Variable `gitea_global_runner_registration_token_file_path` is required to create admin token."
+      msg: "Variable `gitea_global_runner_registration_token_file_path` is required to write the global runner
+          registration token."
   when: gitea_global_runner_registration_token_file_path is not ansible.builtin.defined
       or gitea_global_runner_registration_token_file_path is ansible.builtin.none
       or gitea_global_runner_registration_token_file_path | ansible.builtin.length == 0

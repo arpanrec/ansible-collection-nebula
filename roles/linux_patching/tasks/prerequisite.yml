@@ -12,7 +12,7 @@
   register: __linux_patching_rv_tmp_one_pid_shell_result
   changed_when: false
 
-- name: Linux Patching | Prerequisite | Assume System Is Not In Systemd
+- name: Linux Patching | Prerequisite | Check Whether PID 1 Is Systemd
   ansible.builtin.set_fact:
       __linux_patching_rv_init_system_systemd: "{{ __linux_patching_rv_tmp_one_pid_shell_result.stdout_lines[1] \
           | ansible.builtin.split(sep=' ') | ansible.builtin.last == 'systemd' }}"

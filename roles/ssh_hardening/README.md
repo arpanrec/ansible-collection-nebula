@@ -57,5 +57,5 @@ This role applies basic security settings for personal VPS
 ## Testing
 
 ```bash
-molecule test -s role.ssh_hardening.default
+molecule test -s role.ssh_hardening.docker
 ```

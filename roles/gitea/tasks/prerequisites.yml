@@ -7,7 +7,7 @@
   register: __gitea_rv_tmp_one_pid_shell_result
   changed_when: false
 
-- name: Gitea | Prerequisite | Assume System Is Not In Systemd
+- name: Gitea | Prerequisite | Check Whether PID 1 Is Systemd
   ansible.builtin.set_fact:
       __gitea_rv_init_system_systemd: "{{ __gitea_rv_tmp_one_pid_shell_result.stdout_lines[1] \
           | ansible.builtin.split(sep=' ') | ansible.builtin.last == 'systemd' }}"

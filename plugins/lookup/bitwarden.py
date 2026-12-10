@@ -38,21 +38,18 @@ description:
     - Retrieve secrets from Bitwarden.
 options:
     _terms:
-        description: Key to fetch values for from login info.
+        description: Name or ID of the Bitwarden item to read. Exactly one term is required.
         required: true
         type: list
         elements: str
     search:
         description:
-            - Field to retrieve, for example V(name) or V(id).
-            - If set to V(id), only zero or one element can be returned.
-              Use the Jinja C(first) filter to get the only list element.
-            - If set to V(None) or V(''), or if O(_terms) is empty, records are not filtered by fields.
+            - How the term identifies the item, V(name) or V(id). Any other value fails.
         type: str
         default: name
     field:
         description:
-            - Field to fetch. Leave unset to fetch whole response.
+            - Field to fetch. One of O(field), O(attachment_name) or O(attachment_id) is required.
             - If set to V(username), V(password), V(totp), V(uri), or V(notes),
               only the value of that field is returned.
             - If set to a custom field name, the value of that field is returned.
@@ -96,10 +93,6 @@ EXAMPLES = """
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'bafba515-af11-47e6-abe3-af1200cd18b2', search='id',
           field='password') }}"
 
-- name: "Get list of all full Bitwarden records named 'a_test'"
-  ansible.builtin.debug:
-      msg: "{{ lookup('arpanrec.nebula.bitwarden', 'a_test') }}"
-
 - name: "Get custom field 'api_key' from all Bitwarden records named 'a_test'"
   ansible.builtin.debug:
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'a_test', field='api_key') }}"
@@ -117,11 +110,9 @@ RETURN = """
 ---
 _raw:
     description:
-        - A one-element list that contains a list of requested fields or JSON objects of matches.
-        - If you use C(query), you get a list of lists. If you use C(lookup) without C(wantlist=true),
-          this always gets reduced to a list of field values or JSON objects.
+        - A one-element list that contains the requested field value or the attachment content as a string.
     type: list
-    elements: list
+    elements: str
 """
 
 display = Display()

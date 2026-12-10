@@ -9,6 +9,8 @@ ignore:
     - .ansible
     - geerlingguy.docker
     - pnpm-lock.yaml
+    - .agents
+    - .claude
 yaml-files:
     - "*.yaml"
     - "*.yml"

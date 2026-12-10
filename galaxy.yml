@@ -13,6 +13,10 @@ dependencies: {}
 homepage: "https://github.com/arpanrec/ansible-collection-nebula"
 documentation: https://github.com/arpanrec/ansible-collection-nebula/blob/main/README.md
 build_ignore:
+    - ".agents"
+    - ".claude"
+    - "AGENTS.md"
+    - "CLAUDE.md"
     - ".ansible-lint"
     - ".git"
     - ".gitattributes"

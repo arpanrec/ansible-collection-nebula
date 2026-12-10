@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: checks-release-before-writing-role
+expected_outcome: |
+    Run from a clean checkout of ansible-collection-nebula with the project skills installed. The agent inspects the fzf release assets and tag format before writing the role, and picks the matching archive type and architecture names.

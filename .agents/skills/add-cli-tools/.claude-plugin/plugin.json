@@ -1,0 +1,8 @@
+{
+    "name": "add-cli-tools",
+    "description": "Workflow for adding a CLI tool role to the Nebula collection, with its version lookup, tests, CI and docs.",
+    "version": "0.1.12",
+    "author": {
+        "name": "arpan"
+    }
+}

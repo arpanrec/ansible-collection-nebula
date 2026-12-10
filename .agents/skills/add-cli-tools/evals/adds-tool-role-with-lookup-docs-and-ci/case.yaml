@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: adds-tool-role-with-lookup-docs-and-ci
+expected_outcome: |
+    Run from a clean checkout of ansible-collection-nebula with the project skills installed. A yq role exists with its version_db entry, molecule scenario, workflow and docs, and no versions or changelog were edited.

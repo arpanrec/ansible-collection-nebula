@@ -45,7 +45,7 @@ uv export "${export_args[@]}" -o requirements-dev.txt
 
 git add galaxy.yml README.md pyproject.toml uv.lock requirements.txt requirements-dev.txt
 git commit -m "chore(release): ${version}"
-git tag "${version}"
+git tag -m "${version}" "${version}"
 
 echo
 echo "Created commit and tag ${version}. Review with 'git show ${version}', then publish with:"

@@ -53,7 +53,7 @@ Create `roles/<tool>/` with `defaults/main.yml`, `vars/main.yml`, `meta/main.yml
 `tasks/prerequisites.yml` and `README.md`.
 
 - `defaults/main.yml`: `<tool>_rv_executable_bin_path` (default `~/.local/bin/<tool>`), `<tool>_rv_tmp_download_dir`
-  (default `~/.cache/<tool>`) and `<tool>_rv_version` (default `fetch_latest_version`). Add `<tool>_rv_install_path`
+  (default `~/.cache/nebula/<tool>`) and `<tool>_rv_version` (default `fetch_latest_version`). Add `<tool>_rv_install_path`
   when the tool needs a directory of its own.
 - `vars/main.yml`: the internal path of the downloaded archive, named with a leading double underscore and built from
   the resolved version so a new version downloads again.

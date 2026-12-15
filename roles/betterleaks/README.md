@@ -10,11 +10,11 @@ and removes the temporary directory. The role fails when run as `root`.
 
 ## Variable
 
-| Variable                             | Type  | Required | Default                                               | Example | Description                                                                                                                                                                                  |
-| ------------------------------------ | ----- | -------- | ----------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `betterleaks_rv_executable_bin_path` | `str` | `false`  | `{{ ansible_facts.user_dir }}/.local/bin/betterleaks` | -       | Install path for betterleaks.                                                                                                                                                                |
-| `betterleaks_rv_version`             | `str` | `false`  | `fetch_latest_version`                                | `1.9.0` | Release version, without the `v` prefix. If set to `fetch_latest_version`, it fetches the latest stable release from [GitHub releases](https://github.com/betterleaks/betterleaks/releases). |
-| `betterleaks_rv_tmp_download_dir`    | `str` | `false`  | `{{ ansible_facts.user_dir }}/.cache/betterleaks`     | -       | Directory that keeps the downloaded release tarball.                                                                                                                                         |
+| Variable                             | Type  | Required | Default                                                  | Example | Description                                                                                                                                                                                  |
+| ------------------------------------ | ----- | -------- | -------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `betterleaks_rv_executable_bin_path` | `str` | `false`  | `{{ ansible_facts.user_dir }}/.local/bin/betterleaks`    | -       | Install path for betterleaks.                                                                                                                                                                |
+| `betterleaks_rv_version`             | `str` | `false`  | `fetch_latest_version`                                   | `1.9.0` | Release version, without the `v` prefix. If set to `fetch_latest_version`, it fetches the latest stable release from [GitHub releases](https://github.com/betterleaks/betterleaks/releases). |
+| `betterleaks_rv_tmp_download_dir`    | `str` | `false`  | `{{ ansible_facts.user_dir }}/.cache/nebula/betterleaks` | -       | Directory that keeps the downloaded release tarball.                                                                                                                                         |
 
 ### Example Playbook Betterleaks
 

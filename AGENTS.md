@@ -53,7 +53,7 @@ symlink `plugins/` into `.venv/lib/python3.*/site-packages/ansible_collections/a
   these plus the lookup's `DOCUMENTATION` list of supported terms.
 - **Roles** (`roles/<name>/`): `defaults/` (user settings), `vars/` (internals), `tasks/main.yml` (usually including
   `prerequisites.yml`), `meta/`, `README.md`. User-space roles refuse to run as root, check for `tar`/`unzip` when they unpack an archive, cache
-  downloads in `~/.cache/<name>`, and install to `~/.local/bin` or `~/.local/share/<name>`.
+  downloads in `~/.cache/nebula/<name>`, and install to `~/.local/bin` or `~/.local/share/<name>`.
 - **Tests**: one Docker molecule scenario per tested role at `molecule/role.<name>.docker/` (`molecule.yml`, `Dockerfile.j2`,
   `converge.yml`, `verify.yml`), and one `.github/workflows/molecule_test_role_<name>.yml` per tested role. The
   sequence is `syntax`, `destroy`, `dependency`, `create`, `converge`, `verify`, `idempotence`, `destroy`: a second
@@ -100,7 +100,7 @@ A tool role installs one CLI into the current user's home from a GitHub release.
    pass black, isort, strict mypy, pylint and pyright, and use relative imports between sibling modules.
 3. **Role** `roles/<tool>/`:
     - `defaults/main.yml`: `<tool>_rv_executable_bin_path` (`~/.local/bin/<tool>`), `<tool>_rv_tmp_download_dir`
-      (`~/.cache/<tool>`), `<tool>_rv_version` (`fetch_latest_version`), plus `<tool>_rv_install_path` if it needs its
+      (`~/.cache/nebula/<tool>`), `<tool>_rv_version` (`fetch_latest_version`), plus `<tool>_rv_install_path` if it needs its
       own directory.
     - `vars/main.yml`: `__`-prefixed archive path built from the resolved version, so a new version re-downloads.
     - `meta/main.yml`: namespace `arpanrec`, author, one-line description, license `MIT`, `min_ansible_version: "2.10"`.

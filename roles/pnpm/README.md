@@ -13,12 +13,12 @@ source of `pnpm`.
 
 ## Variable
 
-| Variable                      | Type  | Required | Default                                            | Example   | Description                                                                                                                                                                    |
-| ----------------------------- | ----- | -------- | -------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm_rv_install_path`        | `str` | `false`  | `{{ ansible_facts.user_dir }}/.local/share/pnpm`   | -         | Directory the release tarball is extracted into. It is replaced when the installed version differs from the requested one.                                                     |
-| `pnpm_rv_executable_bin_path` | `str` | `false`  | `{{ ansible_facts.user_dir }}/.local/bin/pnpm`     | -         | Path of the symlink that points to the `pnpm` executable in the install directory.                                                                                             |
-| `pnpm_rv_tmp_download_dir`    | `str` | `false`  | `{{ ansible_facts.user_dir }}/.cache/pnpm-release` | -         | Directory that keeps the downloaded release tarball.                                                                                                                           |
-| `pnpm_rv_version`             | `str` | `false`  | `fetch_latest_version`                             | `12.18.0` | Release version, without the `v` prefix. If set to `fetch_latest_version`, it fetches the latest stable release from [GitHub releases](https://github.com/pnpm/pnpm/releases). |
+| Variable                      | Type  | Required | Default                                                   | Example   | Description                                                                                                                                                                    |
+| ----------------------------- | ----- | -------- | --------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm_rv_install_path`        | `str` | `false`  | `{{ ansible_facts.user_dir }}/.local/share/pnpm`          | -         | Directory the release tarball is extracted into. It is replaced when the installed version differs from the requested one.                                                     |
+| `pnpm_rv_executable_bin_path` | `str` | `false`  | `{{ ansible_facts.user_dir }}/.local/bin/pnpm`            | -         | Path of the symlink that points to the `pnpm` executable in the install directory.                                                                                             |
+| `pnpm_rv_tmp_download_dir`    | `str` | `false`  | `{{ ansible_facts.user_dir }}/.cache/nebula/pnpm-release` | -         | Directory that keeps the downloaded release tarball.                                                                                                                           |
+| `pnpm_rv_version`             | `str` | `false`  | `fetch_latest_version`                                    | `12.18.0` | Release version, without the `v` prefix. If set to `fetch_latest_version`, it fetches the latest stable release from [GitHub releases](https://github.com/pnpm/pnpm/releases). |
 
 ### Example Playbook Pnpm
 

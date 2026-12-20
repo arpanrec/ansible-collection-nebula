@@ -1,3 +1,5 @@
 ---
 __shfmt_rv_executable_download_path: "{{ shfmt_rv_tmp_download_dir }}\
     /shfmt-{{ __shfmt_version_details.version }}"
+__shfmt_rv_shellcheck_tarball_download_path: "{{ shfmt_rv_tmp_download_dir }}\
+    /shellcheck-{{ __shfmt_shellcheck_version_details.version }}.tar.xz"

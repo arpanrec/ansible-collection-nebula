@@ -14,6 +14,7 @@ name: Molecule Test Role shfmt
             - "plugins/module_utils/py.typed"
             - "plugins/module_utils/version_db/__init__.py"
             - "plugins/module_utils/version_db/shfmt.py"
+            - "plugins/module_utils/version_db/shellcheck.py"
             - "plugins/module_utils/version_db/grs.py"
             - "plugins/module_utils/version_db/models.py"
             - "plugins/module_utils/version_db/py.typed"

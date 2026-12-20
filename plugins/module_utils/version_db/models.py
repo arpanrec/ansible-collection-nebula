@@ -26,6 +26,7 @@ Classes Details:
             - BETTERLEAKS: Represents the 'betterleaks' application.
             - PNPM: Represents the 'pnpm' application.
             - SHFMT: Represents the 'shfmt' application.
+            - SHELLCHECK: Represents the 'shellcheck' application.
             - TURSO: Represents the 'turso' application.
 
     VersionDetails:
@@ -87,6 +88,7 @@ class SupportedApps(enum.Enum):
     BETTERLEAKS = "betterleaks"
     PNPM = "pnpm"
     SHFMT = "shfmt"
+    SHELLCHECK = "shellcheck"
     TURSO = "turso"
 
 

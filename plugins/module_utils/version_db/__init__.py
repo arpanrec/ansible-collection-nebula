@@ -120,6 +120,11 @@ def get_version(app_name: str, *args, **kwargs) -> VersionDetails:  # type: igno
 
             app_details = Shfmt(*args, **kwargs)  # type: ignore
 
+        case SupportedApps.SHELLCHECK.value:
+            from .shellcheck import Shellcheck  # pylint: disable=import-outside-toplevel
+
+            app_details = Shellcheck(*args, **kwargs)  # type: ignore
+
         case SupportedApps.TURSO.value:
             from .turso import Turso  # pylint: disable=import-outside-toplevel
 

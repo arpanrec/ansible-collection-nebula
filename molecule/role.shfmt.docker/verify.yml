@@ -30,3 +30,26 @@
             success_msg: Shfmt Version {{ __shfmt_version_details.version }} is installed
             fail_msg: Shfmt Version {{ __shfmt_version_details.version }} is not installed,
                 Shell result {{ __shfmt_rv_version_shell_result.stdout }}
+
+      - name: Shfmt | Molecule | Verify | Shellcheck | Get Release
+        ansible.builtin.set_fact:
+            __shfmt_shellcheck_version_details: "{{ lookup('arpanrec.nebula.version_db', 'shellcheck',
+                shellcheck_rv_version=shfmt_rv_shellcheck_version) | ansible.builtin.from_json }}"
+
+      - name: Shfmt | Molecule | Verify | Shellcheck | Get Version From Shell
+        ansible.builtin.command:
+            argv:
+                - shellcheck
+                - --version
+        environment:
+            PATH: "{{ shfmt_rv_shellcheck_executable_bin_path | ansible.builtin.dirname }}:{{ ansible_facts.env.PATH }}"
+        register: __shfmt_rv_shellcheck_version_shell_result
+        changed_when: false
+
+      - name: Shfmt | Molecule | Verify | Shellcheck | Fail If Version Is Not Present
+        ansible.builtin.assert:
+            that: "'version: ' ~ __shfmt_shellcheck_version_details.version
+                in __shfmt_rv_shellcheck_version_shell_result.stdout_lines"
+            success_msg: ShellCheck Version {{ __shfmt_shellcheck_version_details.version }} is installed
+            fail_msg: ShellCheck Version {{ __shfmt_shellcheck_version_details.version }} is not installed,
+                Shell result {{ __shfmt_rv_shellcheck_version_shell_result.stdout }}

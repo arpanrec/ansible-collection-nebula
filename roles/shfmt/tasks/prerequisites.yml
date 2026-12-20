@@ -5,5 +5,12 @@
   failed_when: __rl_sw_current_shelluser_shell_result.stdout == "root"
   changed_when: false
 
+- name: Shfmt | Prerequisites | Packages Are Present
+  ansible.builtin.shell: "command -v {{ item }} >/dev/null 2>&1"
+  changed_when: false
+  with_items:
+      - tar
+      - xz
+
 - name: Shfmt | Prerequisites | Gather Facts
   ansible.builtin.setup:

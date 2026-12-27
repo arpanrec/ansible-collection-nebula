@@ -374,7 +374,7 @@ wheels = [
 
 [[package]]
 name = "arpanrec-nebula"
-version = "1.25.4"
+version = "1.25.5"
 source = { virtual = "." }
 dependencies = [
     { name = "ansible" },

@@ -78,22 +78,6 @@
           - ssh_hardening_rv_fail2ban_maxretry > 0
       quiet: true
 
-- name: SSHD Hardening | Fail2ban | Assert | Test Destination Email
-  ansible.builtin.assert:
-      that:
-          - ssh_hardening_rv_fail2ban_destemail is ansible.builtin.defined
-          - ssh_hardening_rv_fail2ban_destemail is ansible.builtin.string
-          - ssh_hardening_rv_fail2ban_destemail is not ansible.builtin.none
-      quiet: true
-
-- name: SSHD Hardening | Fail2ban | Assert | Test Sender
-  ansible.builtin.assert:
-      that:
-          - ssh_hardening_rv_fail2ban_sender is ansible.builtin.defined
-          - ssh_hardening_rv_fail2ban_sender is ansible.builtin.string
-          - ssh_hardening_rv_fail2ban_sender is not ansible.builtin.none
-      quiet: true
-
 - name: SSHD Hardening | Fail2ban | Assert | Test Configuration
   ansible.builtin.assert:
       that:

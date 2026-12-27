@@ -3,13 +3,11 @@
 
 __ssh_hardening_rv_fail2ban_packages:
     - fail2ban
-    - sendmail # Optional
     - rsyslog # Without rsyslog, fail2ban will not work because there is no log file to monitor
     - nftables
 
 __ssh_hardening_rv_fail2ban_services:
     - fail2ban
-    - sendmail
     - rsyslog
     - nftables
 
@@ -33,12 +31,6 @@ __ssh_hardening_rv_fail2ban_base_jail_configuration:
       section: DEFAULT
     - option: maxretry
       value: "{{ ssh_hardening_rv_fail2ban_maxretry }}"
-      section: DEFAULT
-    - option: destemail
-      value: "{{ ssh_hardening_rv_fail2ban_destemail }}"
-      section: DEFAULT
-    - option: sender
-      value: "{{ ssh_hardening_rv_fail2ban_sender }}"
       section: DEFAULT
     - option: ignoreip
       value: "{{ ssh_hardening_rv_fail2ban_ignoreips | ansible.builtin.join(d=' ') }}"

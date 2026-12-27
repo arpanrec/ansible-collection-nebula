@@ -55,8 +55,6 @@ ssh_hardening_rv_fail2ban_bantime: 86400 # `-1` for permanent ban
 ssh_hardening_rv_fail2ban_findtime: 600
 
 ssh_hardening_rv_fail2ban_maxretry: 5
-ssh_hardening_rv_fail2ban_destemail: root@{{ ansible_facts.fqdn }}
-ssh_hardening_rv_fail2ban_sender: root@{{ ansible_facts.fqdn }}
 
 ssh_hardening_rv_fail2ban_configuration: []
 #  - option: loglevel

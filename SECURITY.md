@@ -29,4 +29,4 @@ The report stays private between you and the maintainers until a fix is released
 
 In scope are the roles, plugins, and playbooks in this collection, for example a role that leaves files with loose permissions, writes secrets to logs, or installs a binary without verifying it.
 
-Vulnerabilities in the software these roles install (Vault, Gitea, PostgreSQL, Node.js, and so on) belong with those projects. The vendored `geerlingguy.docker` role belongs with its upstream project unless the issue comes from changes made here.
+Vulnerabilities in the software these roles install (Vault, Gitea, PostgreSQL, Node.js, and so on) belong with those projects. The `geerlingguy.docker` role, installed through `requirements.yml`, belongs with its upstream project.

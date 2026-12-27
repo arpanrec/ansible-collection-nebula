@@ -84,7 +84,7 @@ options:
 
 EXAMPLES = """
 ---
-- name: "Get 'password' from all Bitwarden records named 'a_test'"
+- name: "Get 'password' from the Bitwarden record named 'a_test'"
   ansible.builtin.debug:
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'a_test', field='password') }}"
 
@@ -93,15 +93,15 @@ EXAMPLES = """
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'bafba515-af11-47e6-abe3-af1200cd18b2', search='id',
           field='password') }}"
 
-- name: "Get custom field 'api_key' from all Bitwarden records named 'a_test'"
+- name: "Get custom field 'api_key' from the Bitwarden record named 'a_test'"
   ansible.builtin.debug:
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'a_test', field='api_key') }}"
 
-- name: "Get 'password' from all Bitwarden records named 'a_test', using given session key"
+- name: "Get 'password' from the Bitwarden record named 'a_test', using given session key"
   ansible.builtin.debug:
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'a_test', field='password', bw_session='bXZ9B5TXi6...') }}"
 
-- name: "Get a attachment named 'privkey.pem' from all Bitwarden records named 'a_test'"
+- name: "Get an attachment named 'privkey.pem' from the Bitwarden record named 'a_test'"
   ansible.builtin.debug:
       msg: "{{ lookup('arpanrec.nebula.bitwarden', 'a_test', attachment_name='privkey.pem') }}"
 """

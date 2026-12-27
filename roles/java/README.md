@@ -2,7 +2,7 @@
 
 ## Oracle Java
 
-This role installs Oracle JDK, Maven, Gradle, Groovy, Kotlin, and GraalVM in user space. It provides a complete Java development environment with all the necessary tools for Java application development.
+This role installs Oracle JDK or GraalVM, Maven, Gradle, Groovy, and Kotlin in user space. It provides a complete Java development environment with all the necessary tools for Java application development.
 
 **Features:**
 
@@ -11,7 +11,7 @@ This role installs Oracle JDK, Maven, Gradle, Groovy, Kotlin, and GraalVM in use
 - Gradle build automation tool
 - Apache Groovy dynamic language
 - Kotlin programming language support
-- GraalVM high-performance runtime
+- GraalVM high-performance runtime, installed in place of the Oracle JDK when `java_rv_jdk_graalvm_is_install` is `true`
 
 ## Variables
 
@@ -44,4 +44,5 @@ This role installs Oracle JDK, Maven, Gradle, Groovy, Kotlin, and GraalVM in use
 
 ```bash
 molecule test -s role.java.docker
+molecule test -s role.graalvm.docker
 ```

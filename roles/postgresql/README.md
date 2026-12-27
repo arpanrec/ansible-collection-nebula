@@ -8,10 +8,10 @@ This role installs a postgresql server managed by systemd and pg_ctlcluster.
 
 | Variable                          | Type  | Required | Default | Description                       |
 | --------------------------------- | ----- | -------- | ------- | --------------------------------- |
-| `postgresql_version`              | `str` | `false`  | `18`    | Postgresql major version.         |
+| `postgresql_version`              | `int` | `false`  | `18`    | Postgresql major version.         |
 | `postgresql_cluster`              | `str` | `false`  | `main`  | Postgres cluster name.            |
 | `postgresql_port`                 | `int` | `false`  | `5432`  | Postgresql port.                  |
-| `postgresql_super_user_password`  | `str` | `false`  | None    | Root user password.               |
+| `postgresql_super_user_password`  | `str` | `false`  | None    | Superuser password.               |
 | `postgresql_ssl_cert_pem_content` | `str` | `false`  | None    | DB SSL Certificate pem content.   |
 | `postgresql_ssl_key_pem_content`  | `str` | `false`  | None    | DB SSL Key pem content.           |
 | `postgresql_ssl_ca_pem_content`   | `str` | `false`  | None    | Root certificate for Client Auth. |

@@ -2,7 +2,7 @@
 
 ## Shfmt and ShellCheck
 
-The role installs two shell script tools for the current user:
+The role installs shell script tools for the current user:
 
 - [shfmt](https://github.com/mvdan/sh) formats shell scripts for POSIX shell, Bash and mksh. The role downloads the
   Linux release binary for the host architecture (`x86_64` or `aarch64`), keeps it in the download cache directory,
@@ -11,7 +11,7 @@ The role installs two shell script tools for the current user:
   downloads the Linux release `.tar.xz` for the host architecture (`x86_64` or `aarch64`), keeps it in the same
   download cache directory, and copies the `shellcheck` binary from it to its install path.
 
-Neither release publishes a checksum file, so the downloads are not verified against one. The host needs `tar` and
+The releases publish no checksum file, so the downloads are not verified against one. The host needs `tar` and
 `xz` to unpack ShellCheck. The role fails when run as `root`.
 
 ## Variable

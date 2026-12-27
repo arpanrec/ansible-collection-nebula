@@ -12,7 +12,7 @@ This role creates system users with comprehensive configuration including group 
 - Home directory and shell configuration
 - Secure user provisioning for team environments
 
-Create a user and add it to sudoers.d
+Create a user, and write a file for it in `sudoers.d` when `user_add_rv_user_nopasswd_commands` is not empty.
 
 ## Role Variables
 
@@ -43,7 +43,7 @@ Create a user and add it to sudoers.d
 
 ## Testing
 
-Prerequisite: `docker`, `python3-venv`
+Prerequisite: `docker`
 
 ```bash
 molecule test -s role.user_add.docker

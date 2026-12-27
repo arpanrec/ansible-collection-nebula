@@ -4,9 +4,9 @@ Guidance for AI coding agents working in this repository.
 
 `arpanrec.nebula` is an Ansible collection of roles that install and configure software: user-space CLI tools (Node.js,
 pnpm, Go, uv, Bun, Terraform, Vault, gitleaks, betterleaks, shfmt, turso and others) and host services (Gitea,
-PostgreSQL, SSH hardening, user creation, patching). Python 3.12–3.14, managed with uv.
+PostgreSQL, SSH hardening, user creation, patching). Python 3.12-3.14, managed with uv.
 
-This repository ships one skill in `.agents/skills/` (`.claude/skills` links there): load `add-cli-tools` before
+The repository's skills are in `.agents/skills/` (`.claude/skills` links there): load `add-cli-tools` before
 adding, renaming or extending a tool role. Its essentials are repeated below.
 
 ## Commands
@@ -22,6 +22,7 @@ uv run --no-progress --frozen --no-sync --offline black --check $(git ls-files '
 uv run --no-progress --frozen --no-sync --offline isort --check-only $(git ls-files '*.py')
 uv run --no-progress --frozen --no-sync --offline mypy $(git ls-files '*.py')
 uv run --no-progress --frozen --no-sync --offline pylint $(git ls-files '*.py')
+uv run --no-progress --frozen --no-sync --offline antsibull-docs lint-collection-docs . --plugin-docs
 # Test one role (needs Docker/Podman and internet access):
 uv run --no-progress --frozen --no-sync --offline molecule test -s role.<name>.docker
 ```
@@ -33,17 +34,17 @@ symlink `plugins/` into `.venv/lib/python3.*/site-packages/ansible_collections/a
 
 ## Architecture
 
-| Path                                             | What it holds                                                                                                     |
-| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `roles/<name>/`                                  | One role: `defaults/`, `vars/`, `tasks/` (`main.yml`, usually `prerequisites.yml`), `meta/`, `README.md`          |
-| `plugins/lookup/version_db.py`                   | The `arpanrec.nebula.version_db` lookup, which resolves a tool's version, download link and checksum              |
-| `plugins/module_utils/version_db/`               | One module per tool, `models.py` (the `SupportedApps` enum), `grs.py`/`gtrs.py` (GitHub/Gitea release tag search) |
-| `plugins/modules/`, `plugins/filter/`            | Collection modules and filters                                                                                    |
-| `molecule/role.<name>.docker/`                   | The Docker molecule scenario for a role: `molecule.yml`, `Dockerfile.j2`, `converge.yml`, `verify.yml`            |
-| `playbooks/`                                     | `server_workspace.yml` (user tools, one tagged `include_role` each) and `cloudinit.yml`, each with a `.md`        |
-| `.github/workflows/`                             | One `molecule_test_role_<name>.yml` per tested role, the linters, gitleaks and the release                        |
-| `README.md`, `DEVELOPMENT.md`, `CHANGELOG.md`    | The role index, the development notes, and the generated changelog                                                |
-| `pyproject.toml`, `uv.lock`, `requirements*.yml` | Python dependencies pinned for uv, and the Ansible collection and role dependencies                               |
+| Path                                             | What it holds                                                                                                                          |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `roles/<name>/`                                  | One role: `defaults/`, `vars/`, `tasks/` (`main.yml`, usually `prerequisites.yml`), `meta/`, `README.md`                               |
+| `plugins/lookup/version_db.py`                   | The `arpanrec.nebula.version_db` lookup, which resolves a tool's version, download link and checksum                                   |
+| `plugins/module_utils/version_db/`               | One module per tool, `models.py` (the `SupportedApps` enum), `grs.py`/`gtrs.py` (GitHub/Gitea release tag search)                      |
+| `plugins/modules/`, `plugins/filter/`            | Collection modules and filters                                                                                                         |
+| `molecule/role.<name>.docker/`                   | The Docker molecule scenario for a role: `molecule.yml`, `converge.yml`, and where needed `Dockerfile.j2`, `prepare.yml`, `verify.yml` |
+| `playbooks/`                                     | `server_workspace.yml` (user tools, one tagged `include_role` each) and `cloudinit.yml`, each with a `.md`                             |
+| `.github/workflows/`                             | A `molecule_test_role_<name>.yml` for each tested role, the linters, gitleaks and the release                                          |
+| `README.md`, `DEVELOPMENT.md`, `CHANGELOG.md`    | The role index, the development notes, and the generated changelog                                                                     |
+| `pyproject.toml`, `uv.lock`, `requirements*.yml` | Python dependencies pinned for uv, and the Ansible collection and role dependencies                                                    |
 
 - **`version_db` lookup** (`plugins/lookup/version_db.py`) is how tool roles get a version, download URL and checksum:
   `lookup('arpanrec.nebula.version_db', '<tool>', <tool>_rv_version=...)`. `fetch_latest_version` means newest stable
@@ -54,8 +55,9 @@ symlink `plugins/` into `.venv/lib/python3.*/site-packages/ansible_collections/a
 - **Roles** (`roles/<name>/`): `defaults/` (user settings), `vars/` (internals), `tasks/main.yml` (usually including
   `prerequisites.yml`), `meta/`, `README.md`. User-space roles refuse to run as root, check for `tar`/`unzip` when they unpack an archive, cache
   downloads in `~/.cache/nebula/<name>`, and install to `~/.local/bin` or `~/.local/share/<name>`.
-- **Tests**: one Docker molecule scenario per tested role at `molecule/role.<name>.docker/` (`molecule.yml`, `Dockerfile.j2`,
-  `converge.yml`, `verify.yml`), and one `.github/workflows/molecule_test_role_<name>.yml` per tested role. The
+- **Tests**: each tested role has a Docker molecule scenario at `molecule/role.<name>.docker/` (`molecule.yml`, `converge.yml`,
+  usually `verify.yml`, and a `Dockerfile.j2` or `prepare.yml` where it needs one) and a workflow at
+  `.github/workflows/molecule_test_role_<name>.yml`. `role.graalvm.docker` runs the `java` role with GraalVM. The
   sequence is `syntax`, `destroy`, `dependency`, `create`, `converge`, `verify`, `idempotence`, `destroy`: a second
   converge must report no changes, so always-run tasks need `changed_when: false` or must be idempotent.
 - **Playbooks**: `playbooks/server_workspace.yml` (one tagged `include_role` per user tool) and `cloudinit.yml`, each

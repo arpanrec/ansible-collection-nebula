@@ -9,7 +9,7 @@ This role implements comprehensive SSH security hardening and intrusion detectio
 - Configurable authentication policies and limits
 - Brute force protection with automatic IP banning
 - Customizable firewall integration (UFW, iptables, etc.)
-- Comprehensive logging and monitoring
+- Configurable Fail2Ban log level and log target
 - Support for custom security policies and configurations
 
 This role applies basic security settings for personal VPS
@@ -29,7 +29,7 @@ This role applies basic security settings for personal VPS
 | `ssh_hardening_rv_ssh_security_challenge_response_authentication` | `bool`    | `false`  | `false`                 | Challenge-response passwords (beware issues with some PAM modules and threads)                                                                                                                                                                             |
 | `ssh_hardening_rv_fail2ban_loglevel`                              | `string`  | `false`  | `INFO`                  | Log level in fail2ban                                                                                                                                                                                                                                      |
 | `ssh_hardening_rv_fail2ban_logtarget`                             | `string`  | `false`  | `/var/log/fail2ban.log` | Log target in fail2ban                                                                                                                                                                                                                                     |
-| `ssh_hardening_rv_fail2ban_ignoreself`                            | `boolean` | `false`  | `true`                  | Ignore self in fail2ban                                                                                                                                                                                                                                    |
+| `ssh_hardening_rv_fail2ban_ignoreself`                            | `string`  | `false`  | `true`                  | Ignore self in fail2ban. Must be the string `true` or `false`.                                                                                                                                                                                             |
 | `ssh_hardening_rv_fail2ban_ignoreips`                             | `list`    | `false`  | `["127.0.0.1/8 ::1"]`   | Ignore IPs in fail2ban                                                                                                                                                                                                                                     |
 | `ssh_hardening_rv_fail2ban_banaction`                             | `string`  | `false`  | `nftables`              | Ban action in fail2ban, like iptables-multiport, iptables-allports, ufw, nftables, shorewall, etc.                                                                                                                                                         |
 | `ssh_hardening_rv_fail2ban_banaction_multiport`                   | `string`  | `false`  | `nftables-multiport`    | Ban action in fail2ban, like iptables-multiport, iptables-allports, ufw, nftables, shorewall, etc.                                                                                                                                                         |

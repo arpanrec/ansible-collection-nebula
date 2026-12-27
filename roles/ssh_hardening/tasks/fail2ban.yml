@@ -2,7 +2,6 @@
 - name: SSHD Hardening | Fail2ban | Import Assert.yml
   ansible.builtin.import_tasks:
       file: fail2ban-assert.yml
-  run_once: true
   delegate_to: localhost
 
 - name: SSHD Hardening | Fail2ban | Install Fail2ban
